@@ -405,7 +405,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "responsive layout" --sta
 Save your design system to files for **hierarchical retrieval across sessions**:
 
 ```bash
-# Generate and persist to design-system/MASTER.md
+# Generate and persist to design-system/<project>/MASTER.md (e.g. MyApp -> design-system/myapp/MASTER.md)
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp"
 
 # Also create a page-specific override file
