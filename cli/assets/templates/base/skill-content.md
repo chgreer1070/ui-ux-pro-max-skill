@@ -68,9 +68,9 @@ To save the design system for hierarchical retrieval across sessions, add `--per
 python3 {{SCRIPT_PATH}} "<query>" --design-system --persist -p "Project Name"
 ```
 
-This creates:
-- `design-system/MASTER.md` — Global Source of Truth with all design rules
-- `design-system/pages/` — Folder for page-specific overrides
+This creates (files live under `design-system/<project>/`, where `<project>` is the slug of `-p`, e.g. `Project Name` → `project-name`):
+- `design-system/<project>/MASTER.md` — Global Source of Truth with all design rules
+- `design-system/<project>/pages/` — Folder for page-specific overrides
 
 **With page-specific override:**
 ```bash
@@ -78,12 +78,12 @@ python3 {{SCRIPT_PATH}} "<query>" --design-system --persist -p "Project Name" --
 ```
 
 This also creates:
-- `design-system/pages/dashboard.md` — Page-specific deviations from Master
+- `design-system/<project>/pages/dashboard.md` — Page-specific deviations from Master
 
 **How hierarchical retrieval works:**
-1. When building a specific page (e.g., "Checkout"), first check `design-system/pages/checkout.md`
+1. When building a specific page (e.g., "Checkout"), first check `design-system/<project>/pages/checkout.md`
 2. If the page file exists, its rules **override** the Master file
-3. If not, use `design-system/MASTER.md` exclusively
+3. If not, use `design-system/<project>/MASTER.md` exclusively
 
 ### Step 3: Supplement with Detailed Searches (as needed)
 
